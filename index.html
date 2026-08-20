@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | Crafting Digital Experiences</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary": "#006c49",
+                "primary-container": "#131b2e",
+                "on-primary-fixed": "#131b2e",
+                "outline": "#76777d",
+                "on-tertiary-fixed": "#191c1e",
+                "error-container": "#ffdad6",
+                "surface-dim": "#cbdbf5",
+                "surface-container": "#e5eeff",
+                "error": "#ba1a1a",
+                "primary-fixed-dim": "#bec6e0",
+                "outline-variant": "#c6c6cd",
+                "tertiary-fixed-dim": "#c4c7c9",
+                "surface-bright": "#f8f9ff",
+                "inverse-primary": "#bec6e0",
+                "surface-variant": "#d3e4fe",
+                "on-error": "#ffffff",
+                "on-secondary-fixed-variant": "#005236",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-tint": "#565e74",
+                "on-secondary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface-container-highest": "#d3e4fe",
+                "primary-fixed": "#dae2fd",
+                "background": "#f8f9ff",
+                "on-primary-container": "#7c839b",
+                "on-tertiary-container": "#818486",
+                "on-error-container": "#93000a",
+                "primary": "#000000",
+                "surface": "#f8f9ff",
+                "surface-container-low": "#eff4ff",
+                "tertiary-fixed": "#e0e3e5",
+                "on-secondary-container": "#00714d",
+                "on-surface-variant": "#45464d",
+                "on-background": "#0b1c30",
+                "surface-container-high": "#dce9ff",
+                "tertiary-container": "#191c1e",
+                "secondary-container": "#6cf8bb",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed-variant": "#444749",
+                "on-surface": "#0b1c30",
+                "inverse-on-surface": "#eaf1ff",
+                "tertiary": "#000000",
+                "secondary-fixed": "#6ffbbe",
+                "secondary-fixed-dim": "#4edea3",
+                "on-secondary-fixed": "#002113",
+                "surface-container-lowest": "#ffffff",
+                "inverse-surface": "#213145"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-desktop": "64px",
+                "margin-mobile": "20px",
+                "container-max": "1280px",
+                "gutter": "32px",
+                "unit": "8px"
+            },
+            "fontFamily": {
+                "display-lg": ["Libre Caslon Text"],
+                "label-sm": ["Hanken Grotesk"],
+                "headline-md": ["Libre Caslon Text"],
+                "body-md": ["Hanken Grotesk"],
+                "body-lg": ["Hanken Grotesk"],
+                "display-lg-mobile": ["Libre Caslon Text"]
+            },
+            "fontSize": {
+                "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .project-card:hover img {
+            transform: scale(1.02);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300 ease-in-out">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<a class="font-display-lg text-headline-md font-bold text-primary" href="#">Portfolio</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary border-b border-secondary pb-1 transition-colors" href="#work">Work</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-DEFAULT font-label-sm text-label-sm uppercase tracking-widest hover:bg-secondary transition-all duration-300">Hire Me</button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" style="font-size: 32px;">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter items-center z-10">
+<div class="md:col-span-8 lg:col-span-7">
+<span class="inline-block font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-6 reveal">Creative Developer &amp; Designer</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 reveal" style="transition-delay: 100ms;">
+                        Crafting Digital <br/>
+<span class="italic">Experiences</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10 reveal" style="transition-delay: 200ms;">
+                        Focusing on the intersection of minimalist design and high-performance engineering to create memorable brand identities and digital products.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 reveal" style="transition-delay: 300ms;">
+<a class="inline-flex items-center justify-center bg-primary text-on-primary px-10 py-4 rounded-DEFAULT font-label-sm text-label-sm uppercase tracking-widest hover:bg-secondary transition-all duration-300" href="#work">
+                            View Work
+                        </a>
+<a class="inline-flex items-center justify-center border border-primary text-primary px-10 py-4 rounded-DEFAULT font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300" href="#about">
+                            The Studio
+                        </a>
+</div>
+</div>
+<div class="hidden md:block md:col-span-4 lg:col-start-9 reveal" style="transition-delay: 400ms;">
+<div class="relative aspect-[3/4] w-full overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A sophisticated black and white editorial portrait of a creative professional in a bright, minimalist studio setting. The lighting is soft and directional, casting subtle shadows that emphasize a clean, high-end aesthetic. The background is a simple off-white textured wall, maintaining a professional and focused mood typical of luxury portfolio design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv5Kp0u5pqu_KbvL4Sq2IsKGGfcVHTkw5h2mCu3oMfCDr-u92CU11w4h_S5tB3laZlWe3I1zPa3BaeVbfWx-zdlz42579gmhZDr9QK9h7NeuX1z6RrjotUk67KchUP_xE_z5OB47VPi7VCMeLHLHhktsZ8cvEJRvXcT5IB-Uk-YCjLaiZl-5gRmCtqFRpgJpq3fGJerg45UcUJxFdqfqJYkrkigrQ3hiCqNVZbEQTkTeuDDlrjxsqLN6xLDXgUYw5OlQbpCS-Q"/>
+</div>
+</div>
+</div>
+<!-- Ambient Background Element -->
+<div class="absolute -right-20 top-1/4 w-96 h-96 bg-surface-container-highest rounded-full blur-[120px] opacity-50 -z-10"></div>
+</section>
+<!-- Featured Projects Section -->
+<section class="py-40 bg-surface" id="work">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-6">
+<div class="reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-4">Curated Portfolio</span>
+<h2 class="font-headline-md text-headline-md">Featured Projects</h2>
+</div>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 group reveal" href="#">
+                        See All Projects
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<!-- Projects Bento/Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-24 gap-x-gutter">
+<!-- Project 01 -->
+<div class="project-card group reveal">
+<div class="relative overflow-hidden aspect-video mb-8 bg-surface-container border border-outline-variant/30">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A cinematic, wide-angle shot of a high-tech architectural model presented in a dark, moody environment. The scene is lit with sharp Emerald Green accents that reflect off glass and polished concrete surfaces. The visual style is exceptionally clean and modern, evoking a sense of future-forward innovation and precision engineering for a luxury brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTG4M1kbD339TlnoRhXddmJZfWRUUBrQ9uHQyfIFZzAVSywPxyQoqttMukeQushytFERN5Dc9gXzvwCE2lVsXi8tbRV4I7gmF9gEjoRJnRK8hg7f5FNk4NmMk9yX2waOxqSIO7ESiiH9HLatiCOgOJ9kODA3CGlv6sK0Gu4EB5qd85vDSBsWyvoIkvL5IXQWGazlyznklsHZRkkluQm0h2JyTWCyen1-8WG4kpYWCnKIAnuitdUWAhZ4Z-FKpGkHO8Z0LJWUPF"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-primary px-8 py-3 rounded-full font-label-sm text-label-sm uppercase tracking-widest scale-90 group-hover:scale-100 transition-transform duration-500">View Project</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2 block">Brand Identity / 2024</span>
+<h3 class="font-headline-md text-headline-md group-hover:text-secondary transition-colors">Luminal Systems</h3>
+</div>
+</div>
+</div>
+<!-- Project 02 -->
+<div class="project-card group pt-0 md:pt-32 reveal" style="transition-delay: 150ms;">
+<div class="relative overflow-hidden aspect-[4/5] mb-8 bg-surface-container border border-outline-variant/30">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A minimalist editorial layout showing a collection of high-end skincare bottles arranged artistically on a white marble surface. The lighting is bright and high-key, creating a pristine and luxurious aesthetic. The palette is dominated by whites and soft greys with subtle emerald green labels, perfectly aligning with a sophisticated and quiet professional brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgCzKTH7DoOOXu8zVSCUCdqe0jXlTiz_H9eLOGsmjQocTd5BqFB3gzT0SbKxckR6abnWaIpz6bKGESCUNihI5AvT1lh53gkY9gHpLXMlUn7xpKdWfWZFmJWaHvN7XqY3YbYwAUNcc0DTe3mQVVacz5_Gspi-fFXhJkk-iYOtzx-GZPaMX8XXxIzsj9s_heJ-dCYHk3mL3Y360VUwc0hbQWGhUCdDF0cl3b9CWnDJWbQYLbs0Q5aWKpP1Mpw981hlpfJ1SskpBT"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-primary px-8 py-3 rounded-full font-label-sm text-label-sm uppercase tracking-widest scale-90 group-hover:scale-100 transition-transform duration-500">View Project</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2 block">E-Commerce / 2023</span>
+<h3 class="font-headline-md text-headline-md group-hover:text-secondary transition-colors">Aether Skincare</h3>
+</div>
+</div>
+</div>
+<!-- Project 03 -->
+<div class="project-card group reveal">
+<div class="relative overflow-hidden aspect-[4/5] mb-8 bg-surface-container border border-outline-variant/30">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="An abstract 3D visualization of floating, translucent silk-like ribbons in a vast, ethereal space. The color palette consists of deep charcoal and vibrant emerald green highlights that catch the light. The mood is calm and authoritative, representing a digital experience that is both fluid and highly structured. The visual is sharp, clean, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkfPenRDHHQOVDM3LIiTFIjT9ANWCpJKa2yIHgd8VGPR-73jBwT7gfWocNbVlgwHL19kExaduLKV5YZpVixK_z1IOgh86y-PCodVvgjohHP9VfxQsnLRnR05hJ4ZxvJTv-O6e08xIKblxbI5gny1eyN3p-GQpEqt-aTPm9Mwf1n05CWszMMOGs7EvjOQzvJ_DhLwHI-JhzsuBA2OuHxgZwRxcz8GdmbyzmWmZzfkDMmXougr9ndbHs9lrvOIKiINqQddUqOR3-"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-primary px-8 py-3 rounded-full font-label-sm text-label-sm uppercase tracking-widest scale-90 group-hover:scale-100 transition-transform duration-500">View Project</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2 block">Mobile App / 2024</span>
+<h3 class="font-headline-md text-headline-md group-hover:text-secondary transition-colors">Vela Wellness</h3>
+</div>
+</div>
+</div>
+<!-- Project 04 -->
+<div class="project-card group pt-0 md:pt-32 reveal" style="transition-delay: 150ms;">
+<div class="relative overflow-hidden aspect-video mb-8 bg-surface-container border border-outline-variant/30">
+<img class="w-full h-full object-cover transition-transform duration-700" data-alt="A wide, minimalist workspace photograph featuring a sleek black laptop and a single architectural book on a light oak desk. The background is a floor-to-ceiling window looking out over a misty, green forest. The lighting is natural and diffuse, emphasizing a disciplined, gallery-first design approach where work is the protagonist. The atmosphere is serene and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkLpV2SJ5RaJPUw9RekUqsYLZgnI8Qdz4m1vhw3uB2LvXak8K1jLX7piBP4i4I1jLvhrNSfKQIAOzbNz25rJc23oDGFFYs8__X0hTY3zXsjeBY4LxxV78Ta0gnPbfd7ISK0xhx3oq8F_Zz2KPhrdkPN6-0_2jlO9-O3ZjoXv-rWkTOjKOixALDP4HamfOCXBwsNbVGpCjNdzaH8BxAAG_j14RZj5ok4BsQjZaz46H_L3bdszsKu9Wakt1QWa3N8ocSjtPdFe4l"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-surface text-primary px-8 py-3 rounded-full font-label-sm text-label-sm uppercase tracking-widest scale-90 group-hover:scale-100 transition-transform duration-500">View Project</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2 block">Web Platform / 2023</span>
+<h3 class="font-headline-md text-headline-md group-hover:text-secondary transition-colors">Chronos SaaS</h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Marquee / Tech Stack -->
+<section class="py-20 border-y border-outline-variant/30 overflow-hidden bg-surface-container-low">
+<div class="flex whitespace-nowrap animate-marquee">
+<div class="flex items-center space-x-20 px-10">
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">User Experience</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Interactive Design</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Full-Stack Development</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Visual Identity</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Motion Graphics</span>
+</div>
+<!-- Duplicate for seamless loop -->
+<div class="flex items-center space-x-20 px-10">
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">User Experience</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Interactive Design</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Full-Stack Development</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Visual Identity</span>
+<span class="font-display-lg text-headline-md italic text-outline/40 uppercase">Motion Graphics</span>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-40" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<div class="max-w-3xl mx-auto reveal">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-12">Let's build something <span class="italic text-secondary">extraordinary</span> together.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">Currently accepting new projects and collaborations for 2024. Reach out and tell me about your vision.</p>
+<a class="inline-flex items-center gap-4 bg-primary text-on-primary px-12 py-5 rounded-DEFAULT font-label-sm text-label-sm uppercase tracking-widest hover:bg-secondary transition-all duration-300 group" href="mailto:hello@portfolio.com">
+                        Start a Project
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">mail</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 bg-surface border-t border-outline-variant/30">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<a class="font-display-lg text-headline-md text-primary" href="#">Portfolio</a>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Portfolio. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Dribbble</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+<!-- Custom Scripts for Micro-interactions -->
+<script>
+        // Reveal animations on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const triggerBottom = window.innerHeight / 5 * 4;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < triggerBottom) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial check
+        revealOnScroll();
+
+        // Navbar blur/solid on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+                nav.classList.replace('h-20', 'h-16');
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        // Marquee Animation CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes marquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+            .animate-marquee {
+                animation: marquee 30s linear infinite;
+            }
+            .animate-marquee:hover {
+                animation-play-state: paused;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>
